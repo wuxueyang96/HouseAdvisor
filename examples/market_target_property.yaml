@@ -1,0 +1,22 @@
+# 目标房源配置
+target:
+  city: 上海
+  district: 闵行
+  area: 古美
+  community: XX花园
+  total_price_wan: 620
+  area_sqm: 89.3
+  unit_price_yuan: 69429
+  bedrooms: 2
+  livingrooms: 2
+  floor_type: middle
+  total_floors: 18
+  orientation: 南北
+  build_year: 2008
+  has_elevator: true
+  decoration: normal
+  tax_status: manwu_unique
+  defects: []
+  advantages: ["near_subway"]
+  holding_years: 5
+  self_use: true

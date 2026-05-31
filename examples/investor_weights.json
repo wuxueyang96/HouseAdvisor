@@ -1,0 +1,7 @@
+{
+  "capital_efficiency": 0.40,
+  "cashflow_safety": 0.25,
+  "depreciation_horizon": 0.15,
+  "liquidity_risk": 0.10,
+  "life_rigidity": 0.10
+}

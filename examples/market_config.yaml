@@ -1,0 +1,159 @@
+# 购房判断工具配置文件
+# 所有可调整的魔法数字集中在此，用户可自行修改
+
+# --- 数据清洗 ---
+cleaning:
+  # 异常单价标记阈值（相对于同城市样本分位数）
+  outlier:
+    too_low_multiplier: 0.5   # 小于 P1 * this -> too_low_outlier
+    too_high_multiplier: 1.5  # 大于 P99 * this -> too_high_outlier
+
+# --- 可比调整规则 ---
+adjustments:
+  # 最大单项调整幅度
+  max_single_adjustment_pct: 0.05  # 5%
+  # 总调整幅度 warning 阈值
+  total_adjustment_warning_pct: 0.10  # 10%
+  # 总调整幅度排除阈值（超过则不进入核心估值）
+  total_adjustment_exclude_pct: 0.15  # 15%
+
+  floor:
+    top_vs_non_top: 0.03       # 顶层 vs 非顶层：上调 3%
+    bottom_vs_non_bottom: 0.03 # 底层 vs 非底层：上调 3%
+    middle_vs_extreme: -0.03   # 中间层 vs 顶/底层：下调 3%
+
+  decoration:
+    level_to_index:
+      rough: 0
+      simple: 1
+      normal: 2
+      good: 3
+      luxury: 4
+      unknown: 2
+    per_level_pct: 0.01        # 每级调整 1%
+    max_adjustment_pct: 0.03   # 装修调整上限 3%
+
+  tax:
+    manwu_unique_discount: 0.01  # 满五唯一相对溢价 1%
+
+  defect:
+    adjustments:
+      street_noise: 0.03
+      poor_lighting: 0.03
+      bad_layout: 0.02
+      no_elevator: 0.05
+
+  advantage:
+    adjustments:
+      good_view: -0.02
+      rare_layout: -0.02
+      near_subway: -0.02
+
+# --- 证据权重 ---
+weights:
+  data_reliability:
+    A: 1.0
+    B: 0.8
+    C: 0.4
+    D: 0.2
+
+  freshness:
+    days_30: 1.0
+    days_90: 0.8
+    days_180: 0.6
+    days_365: 0.4
+    days_older: 0.2
+
+  similarity:
+    same_community_close: 1.0    # 同小区，面积差 <= 10%，卧室数相同
+    same_community_near: 0.8     # 同小区，面积差 <= 20%
+    same_area_diff_community: 0.6 # 同板块，不同小区，quality_score 差 <= 1
+    same_district: 0.3           # 同行政区，不同板块
+    other: 0.1
+
+  status:
+    sold: 1.0
+    price_cut_listing: 0.5
+    active_listing: 0.3
+    delisted: 0.2
+    rumor: 0.1
+
+  outlier:
+    normal: 1.0
+    too_low_outlier: 0.3
+    too_high_outlier: 0.3
+
+# --- 估值 ---
+valuation:
+  min_core_samples: 8            # 核心样本不足警告阈值
+  min_sold_samples: 3            # 成交样本不足警告阈值
+  core_min_weight: 0.15          # 核心样本最低权重
+  listing_discount_pct: 0.0      # 挂牌价额外折扣（保守起见默认 0）
+
+# --- 趋势评分 ---
+scoring:
+  city_trend:
+    recent_months: 3
+
+  regional_heat:
+    recent_months: 3
+    baseline_months: 12
+    heat_ratio_high: 1.3
+    heat_ratio_medium_high: 1.1
+    heat_ratio_medium_low: 0.9
+    heat_ratio_low: 0.7
+
+  community_supply:
+    weeks: 4
+    months_to_clear:
+      lt_3: 2
+      g3_l6: 1
+      g6_l9: 0
+      g9_l12: -1
+      gt_12: -2
+    price_cut_ratio:
+      lt_15: 1
+      g15_l30: 0
+      g30_l50: -1
+      gt_50: -2
+    lowest_price_trend:
+      stable_range_pct: 0.01
+      decreasing: -1
+      stable: 0
+      increasing: 1
+
+  price_momentum:
+    recent_months: 3
+    baseline_months: 6
+    up_gt_3: 2
+    up_1_to_3: 1
+    flat: 0
+    down_1_to_3: -1
+    down_gt_3: -2
+
+# --- 出价策略 ---
+strategy:
+  safety_margin:
+    # total_score 范围 -> default_safety_margin
+    strong_bullish:   # +6 to +10
+      min: 0.00
+      max: 0.03
+      default: 0.02
+    mild_bullish:     # +2 to +5
+      min: 0.02
+      max: 0.05
+      default: 0.04
+    neutral:          # -1 to +1
+      min: 0.04
+      max: 0.07
+      default: 0.06
+    mild_bearish:     # -5 to -2
+      min: 0.07
+      max: 0.10
+      default: 0.09
+    strong_bearish:   # -10 to -6
+      min: 0.10
+      max: 0.15
+      default: 0.12
+
+  first_offer_ratio: 0.97  # 首轮出价 = 最高接受价 * 0.97

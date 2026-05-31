@@ -1,0 +1,31 @@
+{
+  "house": {
+    "total_price_wan": 350.0,
+    "annual_rent_wan": 7.2,
+    "land_years_remaining": 58,
+    "built_year": 2014,
+    "has_elevator": true,
+    "property_fee_per_sqm_month": 2.5,
+    "area_sqm": 90.0,
+    "holding_years": 8
+  },
+  "finance": {
+    "household_annual_income_wan": 36.0,
+    "liquid_assets_wan": 140.0,
+    "down_payment_wan": 105.0,
+    "mortgage_rate": 0.041,
+    "mortgage_years": 30,
+    "other_monthly_debt_wan": 0.0,
+    "borrowed_for_down_payment_wan": 0.0,
+    "annual_household_expense_wan": 21.6
+  },
+  "preference": {
+    "risk_free_rate": 0.028,
+    "expected_investment_return": 0.05,
+    "max_dti_acceptable": 0.4,
+    "new_commute_minutes": 20.0,
+    "household_size": 3,
+    "locked_in_school_district": true
+  },
+  "current_year": 2026
+}
